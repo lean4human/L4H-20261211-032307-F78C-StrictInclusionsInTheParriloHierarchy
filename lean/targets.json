@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-032307-F78C-StrictInclusionsInTheParriloHierarchy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $n\\ge 5$ and $r\\ge 1$, is the inclusion of level $r$ in level $r+1$ strict?\n$$\nK_n^{(r)}\\subsetneq K_n^{(r+1)}\\,?\n$$",
+          "title": "Gulati–Nechita–Park Question 8.21 on strict inclusions in Parrilo’s hierarchy",
+          "value": "A positive answer shows that each successive level certifies additional matrices in every dimension at least five. The authors connect this strictness to the hierarchy of positive-partial-transpose bosonic extensions."
+        },
+        "zh": {
+          "statement": "对每一对满足 $n\\ge 5$ 和 $r\\ge 1$ 的整数 $n,r$，第 $r$ 层到第 $r+1$ 层的包含关系是否总是严格的？\n$$\nK_n^{(r)}\\subsetneq K_n^{(r+1)}\\,?\n$$",
+          "title": "Parrilo 层级的相邻层是否严格包含（Gulati、Nechita 和 Park 第 8.21 问）",
+          "value": "肯定答案表明，在每个至少为五的维数中，每次增加层级都会使新的矩阵获得平方和证书。原作者将这种严格性与正偏转置玻色扩张层级联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Aabhas Gulati",
+          "Ion Nechita",
+          "Sang-Jun Park"
+        ],
+        "locator": "Question 8.21 at the end of Section 8 on page 48 of the PDF. Definition 7.2 in Section 7 on page 26 of the PDF, with the sum-of-squares definition immediately preceding it.",
+        "path": "README.md",
+        "prior_credit": "Aabhas Gulati, Ion Nechita and Sang-Jun Park posed the question for Parrilo’s hierarchy. The TrureTuring proof derives strict inclusions from five-dimensional Horn matrix witnesses by duplicating coordinates.",
+        "revision": "bf011d25f304b3b5c27db5aa1d4e4e14c240bbf8",
+        "sha256": "628aca61c3f41c075da49264ecc487ca8e14383982246d00aadf70506e348eb3"
+      },
+      "state": "preparing",
+      "target_digest": "9ffbb0534b32468d959deaff18d9a0b35c409d955137781d93c92f1c690734be"
+    }
+  }
 }
