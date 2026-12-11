@@ -24,6 +24,30 @@
           "value": "肯定答案表明，在每个至少为五的维数中，每次增加层级都会使新的矩阵获得平方和证书。原作者将这种严格性与正偏转置玻色扩张层级联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension five and level one are included in the target. The general cone definition allows level zero, while the strictness claim starts at level one.",
+        "correspondence": {
+          "conclusion": "Every admitted pair gives a proper subset from the cone at the lower level to the cone at its successor.",
+          "correspondence": "The finite index type enumerates the coordinates. Substituting squares into each indeterminate produces the source polynomial, and the Lean strict subset symbol states the affirmative answer.",
+          "definitions": "Definition 7.2 on page 26 specifies real symmetric matrices and a sum of squares criterion. The paper’s norm raised to twice the level is the sum of coordinate squares raised to the level.",
+          "hypotheses": "The statement uses all integer dimensions at least five and all integer initial levels at least one. The bounds preserve exactly those integer choices when using natural numbers.",
+          "reviewer": "site-review-qUDjy-EBSgh2ysqzw2NXzwqVFPsB2Ql4t-5RA_KVVTs",
+          "scope": "The frozen proposition is the complete independently posed Question 8.21. The original paper’s adjacent discussion of extension hierarchies and the later proof’s Horn orbit construction supply context.",
+          "source_statement": "Question 8.21 on page 48 of the fourth arXiv version asks whether every adjacent inclusion from a positive level is strict in every dimension at least five."
+        },
+        "dependencies": "The source definition and the preceding description of finite sums of squares suffice to identify the Lean target. Its statement imports only Mathlib.",
+        "domains": "Both matrix indices range over the same finite set. The matrix entries and polynomial coefficients are real, and levels are nonnegative integers in the definition.",
+        "evidence": {
+          "audit_sha256": "71062f09c1a059015f3b015cc36b8c0465696a5c6ab5237097f0b5ab2d907de2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ab8fe737cffbad18147f26099f97545fb6329bf7efbbfdb6457b161719deb90a"
+        },
+        "nonvacuity": "The bounds allow dimension five and level one. The cones contain zero, and proper inclusion requires genuine additional members at the successor level.",
+        "preparer": "site-publication-bf011d25f304b3b5c27db5aa1d4e4e14c240bbf8",
+        "reviewer": "site-review-qUDjy-EBSgh2ysqzw2NXzwqVFPsB2Ql4t-5RA_KVVTs",
+        "source_sha256": "628aca61c3f41c075da49264ecc487ca8e14383982246d00aadf70506e348eb3",
+        "target_digest": "9ffbb0534b32468d959deaff18d9a0b35c409d955137781d93c92f1c690734be"
+      },
       "source": {
         "authors": [
           "Aabhas Gulati",
@@ -36,7 +60,7 @@
         "revision": "bf011d25f304b3b5c27db5aa1d4e4e14c240bbf8",
         "sha256": "628aca61c3f41c075da49264ecc487ca8e14383982246d00aadf70506e348eb3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9ffbb0534b32468d959deaff18d9a0b35c409d955137781d93c92f1c690734be"
     }
   }
