@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The statement includes dimension five and level one. It leaves lower dimensions and the step from level zero outside the quantified claim.",
+      "clause": "admissible-dimension-and-level",
+      "conclusion": "Every admissible pair must satisfy proper inclusion from the named level to its immediate successor in the same dimension.",
+      "definitions": "The first parameter is the common matrix dimension and the second is the initial level of the adjacent pair of Parrilo cones.",
+      "dependencies": "The natural-number formulation is equivalent on the stated domain because each integer satisfying its lower bound is nonnegative.",
+      "hypotheses": "The exact lower bounds are dimension at least five and level at least one. Both bounds are available as premises under the universal quantifiers.",
+      "nonvacuity": "The pair consisting of dimension five and level one satisfies both premises and is an actual instance of the conclusion.",
+      "quantifiers": "The statement is universal in the pair of integers. Lean universally binds both natural-number parameters before imposing the lower bounds.",
+      "scope_and_credit": "The bounds and the universal reading are the ones posed by Gulati, Nechita and Park on page 48 of the fourth arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The local cone definition permits level zero. Matrix symmetry alone imposes no positivity of entries, trace normalization, or choice of a matrix orbit.",
+      "clause": "ambient-real-symmetric-matrices",
+      "conclusion": "A cone member is a real symmetric square matrix that also passes the polynomial sum of squares test in the next source clause.",
+      "definitions": "The ambient space uses real entries and the same finite index type for rows and columns. Matrix symmetry is an explicit membership condition.",
+      "dependencies": "The matrix type, the symmetry predicate, and the finite index type come from Mathlib. Reindexing the source’s coordinate labels changes no matrix condition.",
+      "hypotheses": "The frozen definition describes positive dimensions in general. The target’s dimension bound implies positivity and the natural-number index covers all nonnegative levels.",
+      "nonvacuity": "The zero matrix is symmetric and its associated polynomial is zero, which is a sum of squares. Each cone has at least this member.",
+      "quantifiers": "The local cone is defined uniformly for each nonnegative level, with membership tested on each real matrix of the fixed dimension.",
+      "scope_and_credit": "The ambient real symmetric matrices are stipulated by Definition 7.2 on page 26 of the paper by Gulati, Nechita and Park.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At level zero the multiplier is one. Diagonal terms appear once, and each orientation of distinct row and column indices appears in the ordered sum.",
+      "clause": "real-polynomial-sos-test",
+      "conclusion": "Applying the degree-two expansion sends each variable to its square, giving both the norm-power multiplier and the matrix quartic in the frozen display.",
+      "definitions": "The quadratic form on the squared coordinates is multiplied by the indicated power of the sum of coordinate squares. The predicate requires a finite sum of squares of real polynomials.",
+      "dependencies": "The target uses the Mathlib multivariable polynomial ring, its real constant and variable constructors, the power substitution, and its sum of squares predicate.",
+      "hypotheses": "The membership test uses the given real coefficients of the matrix and the specified nonnegative level. It requires a polynomial identity.",
+      "nonvacuity": "The definition is a real polynomial sum of squares test. The zero polynomial is allowed, and the cone compares the full collection of qualifying matrices.",
+      "quantifiers": "The first sum runs over every coordinate. The two nested matrix sums run over all ordered pairs, including repeated coordinates.",
+      "scope_and_credit": "The sum of squares paragraph immediately before Definition 7.2 and the cone formula in that definition supply the entire membership test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first required comparison goes from level one to level two in every admissible dimension, including dimension five.",
+      "clause": "proper-inclusion-at-next-level",
+      "conclusion": "The left cone is at the original level and the right cone is at its successor. A matrix in the latter and excluded from the former supplies the strictness.",
+      "definitions": "The notation for proper subset requires containment of the lower level in the higher one and inequality of the two sets.",
+      "dependencies": "The frozen target uses Mathlib’s strict subset relation on sets. The fixed theorem proves this relation on definitionally matching cones.",
+      "hypotheses": "The comparison is under the two lower bounds and uses the same cone definition at both levels. There is no restriction to a specified family of matrices.",
+      "nonvacuity": "Ordinary containment is built into the asserted proper subset. The strictness part additionally requires a member of the higher cone outside the lower cone.",
+      "quantifiers": "The subset comparison is required for every pair admitted by the preceding quantifier clause, and the two cones share the same dimension.",
+      "scope_and_credit": "Question 8.21 asks exactly for strictness. Its stated consequences for bosonic extensions and Dicke mixtures are outside this proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ab8fe737cffbad18147f26099f97545fb6329bf7efbbfdb6457b161719deb90a",
+  "repository": "lean4human/L4H-20261211-032307-F78C-StrictInclusionsInTheParriloHierarchy",
+  "reviewer_operation": "site-review-qUDjy-EBSgh2ysqzw2NXzwqVFPsB2Ql4t-5RA_KVVTs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four clauses account for the universal admissible parameters in Question 8.21, the real symmetric matrices and finite real polynomial sum of squares in Definition 7.2, and the proper-inclusion direction. I checked each against the corresponding frozen README passage and exact Lean fragment. The proposed equivalence of the two Dicke extension cones is separately posed as Question 8.20. The extension consequences stated after Question 8.21 and the level-zero result in the fixed proof lie outside the original question.",
+  "source_digest": "628aca61c3f41c075da49264ecc487ca8e14383982246d00aadf70506e348eb3",
+  "target_id": "proposition"
+}

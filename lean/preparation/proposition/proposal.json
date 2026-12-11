@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers $n\\ge 5$ and $r\\ge 1$, is the inclusion of level $r$ in level $r+1$ strict?",
+      "id": "admissible-dimension-and-level",
+      "lean_fragment": "∀ (n r : ℕ), 5 ≤ n → 1 ≤ r →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an integer $n\\ge 1$ and a nonnegative integer $k$, let $K_n^{(k)}$ be the cone of real symmetric $n\\times n$ matrices $M$ for which the polynomial",
+      "id": "ambient-real-symmetric-matrices",
+      "lean_fragment": "let cone (k : ℕ) : Set (Matrix (Fin n) (Fin n) ℝ) :=\n      {M | M.IsSymm",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\left(\\sum_{i=1}^n x_i^2\\right)^k\n\\left(\\sum_{i,j=1}^n M_{ij}x_i^2x_j^2\\right)\n$$\nis a finite sum of squares of real polynomials in $x_1,\\ldots,x_n$. The sum indexed by $i,j$ runs over all ordered pairs.",
+      "id": "real-polynomial-sos-test",
+      "lean_fragment": "IsSumSq\n        (expand 2 ((∑ i : Fin n, X i) ^ k *\n          ∑ i : Fin n, ∑ j : Fin n, C (M i j) * X i * X j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nK_n^{(r)}\\subsetneq K_n^{(r+1)}\\,?\n$$",
+      "id": "proper-inclusion-at-next-level",
+      "lean_fragment": "cone r ⊂ cone (r + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bf011d25f304b3b5c27db5aa1d4e4e14c240bbf8",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states proper inclusion for every pair of admissible dimensions and levels. It defines each cone using symmetry and the full real polynomial sum of squares test, including every ordered pair of coordinates.",
+      "credit": "Aabhas Gulati, Ion Nechita and Sang-Jun Park posed Question 8.21 in the fourth arXiv version dated 16 November 2025. Their Definition 7.2 supplies the cones. The separate TrureTuring result proves the affirmative answer using Horn matrix witnesses and coordinate duplication.",
+      "motivation": "The authors ask whether each successive positive level of Parrilo’s hierarchy certifies additional real symmetric matrices in every dimension at least five. They connect a positive answer to strict inclusions for positive partial transpose bosonic extensions.",
+      "statement": "For every pair of integers $n\\ge 5$ and $r\\ge 1$, is the inclusion of level $r$ in level $r+1$ strict?\n$$\nK_n^{(r)}\\subsetneq K_n^{(r+1)}\\,?\n$$",
+      "title": "Gulati–Nechita–Park Question 8.21 on strict inclusions in Parrilo’s hierarchy"
+    },
+    "zh": {
+      "contribution": "Lean 将肯定答案表述为对每一组符合下界的维数和层级都成立的严格包含。锥的成员条件保留矩阵对称性和实多项式的有限平方和条件，矩阵二次型对所有有序坐标对求和。",
+      "credit": "Aabhas Gulati、Ion Nechita 和 Sang-Jun Park 在二零二五年十一月十六日的 arXiv 第四版提出第八点二一问，并以定义七点二规定各层锥。TrureTuring 的后续证明利用 Horn 矩阵见证和坐标复制，得到肯定答案。",
+      "motivation": "原作者询问，在每个至少为五的维数中，Parrilo 层级从任一正层级进入下一层时，是否都会让更多实对称矩阵获得平方和证书。作者指出，肯定答案会推出正部分转置玻色扩张层级的严格包含。",
+      "statement": "对每一对满足 $n\\ge 5$ 和 $r\\ge 1$ 的整数 $n,r$，第 $r$ 层到第 $r+1$ 层的包含关系是否总是严格的？\n$$\nK_n^{(r)}\\subsetneq K_n^{(r+1)}\\,?\n$$",
+      "title": "Parrilo 层级的相邻层是否严格包含（Gulati、Nechita 和 Park 第 8.21 问）"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-032307-F78C-StrictInclusionsInTheParriloHierarchy",
+  "review_scope": {
+    "boundary_cases": "Dimension five and level one are included in the target. The general cone definition allows level zero, while the strictness claim starts at level one.",
+    "correspondence": {
+      "conclusion": "Every admitted pair gives a proper subset from the cone at the lower level to the cone at its successor.",
+      "correspondence": "The finite index type enumerates the coordinates. Substituting squares into each indeterminate produces the source polynomial, and the Lean strict subset symbol states the affirmative answer.",
+      "definitions": "Definition 7.2 on page 26 specifies real symmetric matrices and a sum of squares criterion. The paper’s norm raised to twice the level is the sum of coordinate squares raised to the level.",
+      "hypotheses": "The statement uses all integer dimensions at least five and all integer initial levels at least one. The bounds preserve exactly those integer choices when using natural numbers.",
+      "reviewer": "site-review-qUDjy-EBSgh2ysqzw2NXzwqVFPsB2Ql4t-5RA_KVVTs",
+      "scope": "The frozen proposition is the complete independently posed Question 8.21. The original paper’s adjacent discussion of extension hierarchies and the later proof’s Horn orbit construction supply context.",
+      "source_statement": "Question 8.21 on page 48 of the fourth arXiv version asks whether every adjacent inclusion from a positive level is strict in every dimension at least five."
+    },
+    "dependencies": "The source definition and the preceding description of finite sums of squares suffice to identify the Lean target. Its statement imports only Mathlib.",
+    "domains": "Both matrix indices range over the same finite set. The matrix entries and polynomial coefficients are real, and levels are nonnegative integers in the definition.",
+    "nonvacuity": "The bounds allow dimension five and level one. The cones contain zero, and proper inclusion requires genuine additional members at the successor level.",
+    "preparer": "site-publication-bf011d25f304b3b5c27db5aa1d4e4e14c240bbf8",
+    "reviewer": "site-review-qUDjy-EBSgh2ysqzw2NXzwqVFPsB2Ql4t-5RA_KVVTs",
+    "source_sha256": "628aca61c3f41c075da49264ecc487ca8e14383982246d00aadf70506e348eb3",
+    "target_digest": "9ffbb0534b32468d959deaff18d9a0b35c409d955137781d93c92f1c690734be"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aabhas Gulati",
+      "Ion Nechita",
+      "Sang-Jun Park"
+    ],
+    "locator": "Question 8.21 at the end of Section 8 on page 48 of the PDF. Definition 7.2 in Section 7 on page 26 of the PDF, with the sum-of-squares definition immediately preceding it.",
+    "path": "README.md",
+    "prior_credit": "Aabhas Gulati, Ion Nechita and Sang-Jun Park posed the question for Parrilo’s hierarchy. The TrureTuring proof derives strict inclusions from five-dimensional Horn matrix witnesses by duplicating coordinates.",
+    "revision": "bf011d25f304b3b5c27db5aa1d4e4e14c240bbf8",
+    "sha256": "628aca61c3f41c075da49264ecc487ca8e14383982246d00aadf70506e348eb3"
+  },
+  "source_digest": "628aca61c3f41c075da49264ecc487ca8e14383982246d00aadf70506e348eb3",
+  "sources": {
+    "README.md": {
+      "sha256": "628aca61c3f41c075da49264ecc487ca8e14383982246d00aadf70506e348eb3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen MvPolynomial Matrix\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n r : ℕ), 5 ≤ n → 1 ≤ r →\n    let cone (k : ℕ) : Set (Matrix (Fin n) (Fin n) ℝ) :=\n      {M | M.IsSymm ∧ IsSumSq\n        (expand 2 ((∑ i : Fin n, X i) ^ k *\n          ∑ i : Fin n, ∑ j : Fin n, C (M i j) * X i * X j))}\n    cone r ⊂ cone (r + 1)\n",
+    "state": "preparing",
+    "target_digest": "9ffbb0534b32468d959deaff18d9a0b35c409d955137781d93c92f1c690734be"
+  },
+  "target_id": "proposition"
+}
